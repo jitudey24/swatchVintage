@@ -84,7 +84,7 @@ export default function YearFinder() {
   const centerActive = (smooth: boolean = true) => {
     const el = stripRef.current;
     if (!el) return;
-    const btn = el.querySelector(".syf-pill.is-active");
+    const btn = el.querySelector<HTMLButtonElement>(".syf-pill.is-active");
     if (!btn) return;
     const left = btn.offsetLeft - el.clientWidth / 2 + btn.offsetWidth / 2;
     el.scrollTo({ left: Math.max(0, left), behavior: smooth ? "smooth" : "auto" });

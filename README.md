@@ -4,7 +4,7 @@
 
 **A pixel-faithful recreation of the `swatchvintage.nl/pages/used-swatches` landing page.**
 
-Built with **Next.js 16** · **React 19** · **Tailwind CSS v4** · plain JavaScript
+Built with **Next.js 16** · **React 19** · **Tailwind CSS v4** · TypeScript
 
 </div>
 
@@ -18,14 +18,14 @@ The page is composed of **eight sections**, each implemented as its own componen
 
 | # | Section | Component | Prefix |
 |---|---------|-----------|--------|
-| 1 | Header — logo, nav, search, wishlist/cart/account, New/Used switcher | `Header.js` | `.svh-` / `.svm-` |
-| 2 | *Used Swatch* hero banner | `Hero.js` | `.usc-` |
-| 3 | Find Your Swatch Mood — Classic / Bold / Funky / Sporty | `MoodSection.js` | `.ucf-` |
-| 4 | Discover By Color — 6 color cards + *View All* | `ColorSection.js` | `.vc-` |
-| 5 | Swatch Finder — production-year filter + product grid | `YearFinder.js` | `.syf-` |
+| 1 | Header — logo, nav, search, wishlist/cart/account, New/Used switcher | `Header.tsx` | `.svh-` / `.svm-` |
+| 2 | *Used Swatch* hero banner | `Hero.tsx` | `.usc-` |
+| 3 | Find Your Swatch Mood — Classic / Bold / Funky / Sporty | `MoodSection.tsx` | `.ucf-` |
+| 4 | Discover By Color — 6 color cards + *View All* | `ColorSection.tsx` | `.vc-` |
+| 5 | Swatch Finder — production-year filter + product grid | `YearFinder.tsx` | `.syf-` |
 | 6 | Product cards (image · name · price) | *(inside Swatch Finder)* | `.syf-card` |
 | 7 | Used Swatch Collection | *(footer column)* | `.svf-col--store` |
-| 8 | Footer — navigation, newsletter, payments | `Footer.js` | `.svf-` |
+| 8 | Footer — navigation, newsletter, payments | `Footer.tsx` | `.svf-` |
 
 ---
 
@@ -64,7 +64,7 @@ npm run lint    # eslint (0 errors / 0 warnings)
 ```
 swatchvintage/
 ├─ next.config.mjs          # remote image patterns, Tailwind v4 loader, React Compiler
-├─ jsconfig.json            # "@/*" → "./src/*"
+├─ tsconfig.json            # "@/*" → "./src/*"
 ├─ eslint.config.mjs
 └─ src/
    ├─ app/
@@ -144,7 +144,7 @@ Anything else falls through to **`src/app/not-found.js`** — a styled 404 with 
 | Compiler | `babel-plugin-react-compiler` (enabled) |
 | Fonts | `next/font/google` — Poppins, Montserrat |
 | Linting | ESLint 10 + `eslint-config-next` |
-| Language | Plain JavaScript — **no TypeScript** |
+| Language | TypeScript — typed React components and data models |
 
 ---
 
