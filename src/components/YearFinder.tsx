@@ -30,7 +30,7 @@ function ArrowRight() {
 
 export default function YearFinder() {
   const counts = useMemo(() => {
-    const map = {};
+    const map: Record<number, number> = {};
     products.forEach((p) => {
       map[p.year] = (map[p.year] || 0) + 1;
     });
@@ -38,9 +38,9 @@ export default function YearFinder() {
   }, []);
 
   const yearList = useMemo(() => [...years].sort((a, b) => b - a), []);
-  const [activeYear, setActiveYear] = useState(() => yearList[0] || "");
+  const [activeYear, setActiveYear] = useState<number | "">(() => yearList[0] ?? "");
   const [edges, setEdges] = useState({ prev: true, next: true });
-  const stripRef = useRef(null);
+  const stripRef = useRef<HTMLDivElement>(null);
 
   const matched = useMemo(
     () => products.filter((p) => String(p.year) === String(activeYear)),
@@ -81,7 +81,7 @@ export default function YearFinder() {
     return () => window.removeEventListener("resize", updateEdges);
   }, [yearList.length]);
 
-  const centerActive = (smooth = true) => {
+  const centerActive = (smooth: boolean = true) => {
     const el = stripRef.current;
     if (!el) return;
     const btn = el.querySelector(".syf-pill.is-active");
@@ -95,13 +95,13 @@ export default function YearFinder() {
     updateEdges();
   }, [activeYear]);
 
-  const scrollBy = (dir) => {
+  const scrollBy = (dir: number) => {
     const el = stripRef.current;
     if (!el) return;
     el.scrollBy({ left: dir * Math.max(240, el.clientWidth * 0.6), behavior: "smooth" });
   };
 
-  const selectYear = (year) => setActiveYear(String(year));
+  const selectYear = (year: number | "") => setActiveYear(year);
 
   return (
     <section className="syf-section" id="finder" aria-labelledby="syf-title">
@@ -133,7 +133,7 @@ export default function YearFinder() {
               id="syf-year-select"
               className="syf-select"
               value={activeYear}
-              onChange={(e) => selectYear(e.target.value)}
+              onChange={(e) => selectYear(e.target.value ? Number(e.target.value) : "")}
             >
               <option value="">Select production year</option>
               {yearList.map((y) => (

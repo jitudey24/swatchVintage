@@ -22,7 +22,7 @@ function SearchIcon() {
   );
 }
 
-function HeartIcon({ size = 20 }) {
+function HeartIcon({ size = 20 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9Z" />
@@ -30,7 +30,7 @@ function HeartIcon({ size = 20 }) {
   );
 }
 
-function BagIcon({ size = 20 }) {
+function BagIcon({ size = 20 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
       <path d="M5 8h14l1 12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2L5 8Z" />
@@ -39,7 +39,7 @@ function BagIcon({ size = 20 }) {
   );
 }
 
-function UserIcon({ size = 20 }) {
+function UserIcon({ size = 20 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
       <circle cx="12" cy="8" r="3.6" />
