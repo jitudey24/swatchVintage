@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 const SITE = "https://swatchvintage.nl";
 
 const COLORS = [
@@ -79,7 +81,7 @@ export default function ColorSection() {
                 <strong />
               </div>
               <div className="vc-swatch-wrap">
-                <div className="vc-swatch" style={{ "--swatch": color.swatch }}>
+                <div className="vc-swatch" style={{ "--swatch": color.swatch } as CSSProperties>>
                   <span />
                 </div>
               </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { FormEvent } from "react";
 import Link from "next/link";
 import { paymentIcons } from "@/data/payments";
 
@@ -48,6 +49,8 @@ function ArrowIcon() {
   );
 }
 
+type FooterColumn = "store" | "info" | "company" | "news";
+
 const INFORMATION = [
   { label: "Privacy Policy", href: "/policies/privacy-policy" },
   { label: "Shipping Policy", href: "/policies/shipping-policy" },
@@ -58,7 +61,7 @@ const INFORMATION = [
 ];
 
 export default function Footer() {
-  const [open, setOpen] = useState({
+  const [open, setOpen] = useState<Record<FooterColumn, boolean>>({
     store: true,
     info: true,
     company: true,
@@ -67,16 +70,16 @@ export default function Footer() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
 
-  const toggle = (key) => setOpen((prev) => ({ ...prev, [key]: !prev[key] }));
+  const toggle = (key: FooterColumn) => setOpen((prev) => ({ ...prev, [key]: !prev[key] }));
 
-  const onSubmit = (e) => {
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!email.trim()) return;
     setSent(true);
     setEmail("");
   };
 
-  const colClass = (key) => `svf-col svf-col--${key}${open[key] ? " is-open" : ""}`;
+  const colClass = (key: FooterColumn) => `svf-col svf-col--${key}${open[key] ? " is-open" : ""}`;
 
   return (
     <footer className="svf-footer">

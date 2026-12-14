@@ -1,5 +1,13 @@
 // Product data scraped from the reference page (swatchvintage.nl/pages/used-swatches)
-export const products = [
+export interface Product {
+  title: string;
+  year: number;
+  price: string;
+  img: string;
+  href: string;
+}
+
+export const products: Product[] = [
   {
     "title": "Gent Swatch Artist Special THE LADY & THE MIRROR GN170 (1997)",
     "year": 1997,

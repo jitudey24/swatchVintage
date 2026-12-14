@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 
 const CARDS = [
   {
@@ -61,7 +62,7 @@ export default function MoodSection() {
               key={card.key}
               href={card.href}
               className={`ucf-card ucf-card--${i + 1}`}
-              style={{ "--card-bg": card.bg }}
+              style={{ "--card-bg": card.bg } as CSSProperties>
             >
               <div className="ucf-media">
                 <Image src={card.img} alt={card.alt} fill sizes="(max-width: 989px) 100vw, 54vw" />
